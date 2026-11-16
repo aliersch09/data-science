@@ -1,14 +1,17 @@
 import csv
 grades = { }
 filepath = "/Users/aliersch/Desktop/data-science/data-science/grades.csv"
+
 try: 
-    with open(filepath,'r') as f:
+    with open("/Users/aliersch/Desktop/data-science/data-science/grades.csv",'r') as f:
         data = csv.reader(f)
-    for row in grades:
-        if row:
-            key = row[0] #first column = key
-            values = row[1:] #py list splice = values
-            grades[key]=values
+        for row in data:
+            if row:
+                key = row[0] #first column = key
+                values = row[1:] #py list splice = values
+                grades[key] = [float(v) for v in values]
+                    
+    print(grades)
 except FileNotFoundError:
     print("file not found")
 def main():
@@ -44,20 +47,19 @@ def main():
         #asks if they want to continue using gradebook, runs again if yes, loop stops if no
         run_again = input("Do you want to run another method? (yes/no)")
     try:
-        data = { }#non empty dictionary
-        with open('output.csv','w',newline="") as file:
+        with open(filepath,'w',newline="") as file:
             writer = csv.writer(file)
             #iterate through keys and values in dataset, write to csv
-            for key, value in data.items():
-                writer.writerow([key],value)
+            for key, value in grades.items():
+                writer.writerow([key] + value)
         print("successfully stored in csv")
     except FileNotFoundError:
         print("no file found")
 def print_subjects():
     subjects = ""
     for subject in grades:
-        subjects = subjects+subject+" "
-    print("options: ",subjects," (or a new one)")
+        subjects = subjects + subject+" "
+    print("options: ", subjects, " (or a new one)")
 def add_grade(subject,grade):
     #adds grade parameter to the list corresponding to that subject
     if(subject in grades):
