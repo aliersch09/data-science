@@ -25,25 +25,27 @@ def main():
             subject = (input("What subject is it for? ")).lower()
             grade = input("What is the grade? ")
             add_grade(subject,float(grade))
-        if (func_to_run=="2"):
+        elif (func_to_run=="2"):
             print_subjects()
             subject = (input("What subject? ")).lower()
             print_average(subject)
-        if(func_to_run=="3"):
+        elif(func_to_run=="3"):
             print_subjects()
             subject = (input("What subject? ")).lower()
             print_grades(subject)
-        if(func_to_run=="4"):
+        elif(func_to_run=="4"):
             print_all_averages()
-        if(func_to_run=="5"):
+        elif(func_to_run=="5"):
             print("GPA: ",get_GPA())
-        if(func_to_run=="6"):
+        elif(func_to_run=="6"):
             print_subjects()
             subject = (input("What subject is it for? ")).lower()
             grade = input("What is the grade? ")
             remove_grade(subject,float(grade))
-        if(func_to_run=="7"):
+        elif(func_to_run=="7"):
             visualize_grades()
+        else:
+            print("invalid")
         #asks if they want to continue using gradebook, runs again if yes, loop stops if no
         run_again = input("Do you want to run another method? (yes/no)")
     try:
@@ -58,8 +60,8 @@ def main():
 def print_subjects():
     subjects = ""
     for subject in grades:
-        subjects = subjects + subject+" "
-    print("options: ", subjects, " (or a new one)")
+        subjects = subjects + subject+" "#adds subjects to a string
+    print("options: ", subjects, " (or a new one)")#prints string telling user the subjects already in the gradebook
 def add_grade(subject,grade):
     #adds grade parameter to the list corresponding to that subject
     if(subject in grades):
@@ -112,8 +114,14 @@ def remove_grade(subject,grade):#removes specific grade in that subject
     grades[subject].remove(grade)
     print("removed " , str(grade)," from ",subject)
 def visualize_grades():
+    sub_len = 0
+    for subject in grades:#stores the longest subject length for later use
+        if(len(subject)>sub_len):
+            sub_len = len(subject)
     for subject in grades:
         graph = ""#empty string for the graph for that subject
+        total = 0
+        numGrades = 0
         for grade in grades[subject]:#finds the average for that subject
             total=total+grade
             numGrades = numGrades +1
@@ -125,6 +133,9 @@ def visualize_grades():
             if(average>5):#adds a * for 5 percent
                 graph+="*"
                 average = average-5
-        print(subject+": "+graph)
+        to_prt = ""
+        if(len(subject)<sub_len):
+            to_prt = to_prt + " "*(sub_len-len(subject))#adds spaces to make the graphs line up using longest subject length
+        print(to_prt+subject+": "+graph)
 if __name__ == "__main__":
     main()
