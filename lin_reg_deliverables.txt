@@ -1,0 +1,16 @@
+1. 
+My research question: How does a Taylor Swift songs energy affect its valence (positivity)?
+2.
+I am working with numerical data collected from Spotify's API, and filtered to upload only songs from all albums listed on 
+Spotify for artist Taylor Swift. My dataset also contains catagorical data, since every song has a corresponding album.
+3.
+My data is not very strongly correlated, which I was surprised by, since I thought that a song's energy should reflect its
+positivity (valence). I thought that this illustrates the complexity of Taylor Swift's songwriting.
+4.
+Based on my analysis of my model, my model is able to predict future instances of my dependent variable moderately well,
+for my predictions have a .16 point range of error. This means that the actual valence value for a given energy value
+(between 0.0-1.0) could be greater or less than the predicted value by .16. 
+5.
+My model's outcome slightly changed after altering the way I trained and tested my model. It worsened, for now it
+has a .17 point range of error, instead of .16. I think this is the case because I am training my predictions using less 
+data, 50% instead of 80%, which decreases the accuracy and makes the range of error greater.
